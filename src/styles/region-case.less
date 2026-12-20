@@ -1,0 +1,293 @@
+.rjs-case {
+  --case-copy: #c9c4bd;
+  --rjs-orange: #fa7812;
+  color: #f5efe6;
+}
+.rjs-case figure,
+.rjs-views {
+  margin: 0;
+}
+.rjs-case figcaption {
+  font: 0.83rem/1.5 var(--font-mono);
+  color: var(--case-copy);
+}
+.rjs-mark {
+  width: clamp(5.25rem, 10vw, 10rem);
+}
+.rjs-mark g {
+  filter: brightness(0) invert(93%);
+}
+.rjs-pair {
+  display: grid;
+  gap: 1.3rem;
+}
+.rjs-pair img {
+  aspect-ratio: 1.95;
+  object-fit: cover;
+  object-position: center 56%;
+}
+.rjs-pair figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.55rem;
+}
+.rjs-pair figcaption::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+}
+.rjs-pair figure:last-of-type figcaption::before {
+  background: var(--rjs-orange);
+  border-color: var(--rjs-orange);
+}
+.rjs-pair:has(label:not([hidden])) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  --cap: 2.2rem;
+}
+.rjs-pair:has(label:not([hidden])) figure {
+  grid-area: 1/1;
+}
+.rjs-pair:has(label:not([hidden])) figure:first-of-type {
+  z-index: 1;
+  pointer-events: none;
+}
+.rjs-pair:has(label:not([hidden])) figure img {
+  aspect-ratio: 1.55;
+  object-position: center 55%;
+}
+.rjs-pair:has(label:not([hidden])) figure:first-of-type img {
+  clip-path: inset(0 calc(100% - var(--position)) 0 0);
+}
+.rjs-pair:has(label:not([hidden])) figcaption {
+  height: var(--cap);
+  margin: 0;
+  font-size: clamp(0.65rem, 1.55vw, 0.83rem);
+  gap: 0.45rem;
+}
+.rjs-pair:has(label:not([hidden])) figure:last-of-type figcaption {
+  justify-content: end;
+}
+.rjs-pair .case-scrub-control:not([hidden]) {
+  bottom: var(--cap);
+  z-index: 2;
+}
+.rjs-pair .case-scrub-control::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 var(--position);
+  width: 1px;
+  background: #fff;
+  box-shadow: 0 0 5px #0006;
+}
+
+.rjs-views {
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(0.8rem, 2.4vw, 2.25rem);
+  row-gap: 0.75rem;
+}
+.rjs-option {
+  position: relative;
+  cursor: pointer;
+  display: grid;
+  min-height: var(--studio-control);
+  place-items: center;
+  font: clamp(0.875rem, 1.15vw, 0.95rem)/1.5 var(--font-mono);
+  color: var(--case-copy);
+}
+.rjs-option:hover,
+.rjs-option :checked + span {
+  color: #fff8f1;
+}
+.rjs-option :checked + span {
+  box-shadow: 0 2px var(--rjs-orange);
+}
+.rjs-case :is(.rjs-book, a):focus-visible,
+.rjs-option :focus-visible + span {
+  outline: var(--studio-focus) solid #ffc38c;
+  outline-offset: 4px;
+}
+.rjs-frame {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  order: 1;
+}
+.rjs-option:not(:has(:checked)) + .rjs-frame {
+  display: none;
+}
+.rjs-book {
+  display: flex;
+  perspective: 90rem;
+  box-shadow:
+    0 2px #74716c,
+    0 4px #bdb8ab,
+    0 1.5rem 3rem -1rem #0009;
+}
+.rjs-case .rjs-book img {
+  flex: none;
+  width: 50%;
+  aspect-ratio: 920/1030;
+  object-fit: cover;
+  object-position: left;
+}
+.rjs-case .rjs-book img + img {
+  object-position: right;
+  transform-origin: left;
+}
+.rjs-book::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 44%,
+    #321a1026 49.8%,
+    #0c0b0966 50%,
+    #31160924 50.3%,
+    transparent 55%
+  );
+}
+.rjs-frame figcaption {
+  margin-top: 1.3rem;
+}
+.rjs-site {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22%;
+  gap: 2.4%;
+  align-items: center;
+  perspective: 78rem;
+}
+.rjs-site picture {
+  transform: rotateY(6deg);
+  transform-origin: left center;
+}
+.rjs-case .rjs-phone {
+  transform: rotateY(-9deg) translateZ(1.6rem);
+  border-radius: 6% / 3%;
+  box-shadow:
+    0 0 0 3px #101114,
+    0 0 0 4px #827666,
+    0 1.25rem 3rem #0009;
+}
+.rjs-frame picture {
+  display: block;
+  box-shadow: 0 2rem 4rem -1.6rem #000b;
+}
+.rjs-light label {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.rjs-case .service-step {
+  --step-ground: #0b0c0e;
+  color: inherit;
+  text-decoration: none;
+}
+.rjs-case #handover {
+  background: radial-gradient(ellipse 52% 50% at 32% 50%, #34251994, transparent);
+}
+.rjs-case #residences {
+  background: radial-gradient(ellipse 60% 50% at 74% 50%, #1b3754ad, transparent);
+}
+
+@media (max-width: 35.99rem) {
+  .rjs-case #details .case-chapter-actions {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+  }
+  .rjs-case #details .case-chapter-heading {
+    position: relative;
+  }
+  .rjs-case #details h2 {
+    max-width: 65%;
+  }
+  .rjs-mark {
+    width: clamp(4.5rem, 21vw, 6.25rem);
+  }
+  .rjs-book {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #fa7812 #34261e;
+  }
+  .rjs-book::after {
+    display: none;
+  }
+  .rjs-case .rjs-book img {
+    width: 89%;
+    scroll-snap-align: start;
+  }
+  .rjs-site,
+  .rjs-light {
+    display: block;
+    max-width: min(100%, 32svh);
+    margin-inline: auto;
+  }
+  .rjs-site picture {
+    transform: none;
+  }
+  .rjs-site .rjs-phone {
+    display: none;
+  }
+  .rjs-frame picture img {
+    aspect-ratio: 780/1688;
+  }
+  .rjs-views {
+    justify-content: center;
+  }
+  .rjs-option {
+    font-size: 0.875rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html:not([data-visual-mode='lite']) .rjs-mark {
+      view-timeline-name: --sign;
+    }
+    html:not([data-visual-mode='lite']) .rjs-mark > use {
+      animation: rjs-lower linear both;
+      animation-timeline: --sign;
+      animation-range: entry 0% cover 36%;
+    }
+    @keyframes rjs-lower {
+      from {
+        transform: translate(-18px, -130px);
+      }
+      to {
+        transform: none;
+      }
+    }
+  }
+  html:not([data-visual-mode='lite']) .rjs-site picture {
+    animation: rjs-reveal 0.42s var(--studio-ease);
+  }
+  @keyframes rjs-reveal {
+    from {
+      opacity: 0.5;
+      translate: 0 0.55rem;
+    }
+  }
+  @media (min-width: 36rem) {
+    html:not([data-visual-mode='lite']) .rjs-book img + img {
+      animation: rjs-turn 0.6s var(--studio-ease);
+    }
+    @keyframes rjs-turn {
+      from {
+        transform: rotateY(-58deg);
+        filter: brightness(0.7);
+      }
+    }
+  }
+}

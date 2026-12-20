@@ -1,0 +1,138 @@
+.jlz-showreel-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: calc(2rem + env(safe-area-inset-top, 0px)) calc(2rem + env(safe-area-inset-right, 0px))
+    calc(2rem + env(safe-area-inset-bottom, 0px)) calc(2rem + env(safe-area-inset-left, 0px));
+  max-width: none;
+  max-height: none;
+  overflow: auto;
+  border: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.jlz-showreel-dialog[open] {
+  display: flex;
+}
+
+.jlz-showreel-dialog::backdrop {
+  background: rgb(0 0 0 / 0.88);
+}
+
+.jlz-showreel-dialog h2 {
+  margin: 0 5rem 1rem 0;
+}
+
+.jlz-showreel-dialog video {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  object-fit: contain;
+  background: #000;
+}
+
+.jlz-showreel-dialog__close {
+  position: fixed;
+  top: calc(1rem + env(safe-area-inset-top, 0px));
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border: 1px solid var(--fg);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .jlz-showreel-dialog {
+    padding: calc(5rem + env(safe-area-inset-top, 0px)) calc(1rem + env(safe-area-inset-right, 0px))
+      calc(1rem + env(safe-area-inset-bottom, 0px)) calc(1rem + env(safe-area-inset-left, 0px));
+  }
+}
+
+.jlz-showreel-dialog__close:active,
+.jlz-showreel-dialog__close:focus-visible {
+  outline: 2px solid var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+@media (hover: hover) {
+  .jlz-showreel-dialog__close:hover {
+    outline: 2px solid var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+  }
+}
+
+.jlz-showreel-dialog[open] {
+  animation: jlz-showreel-in 180ms steps(3, end) both;
+}
+
+@keyframes jlz-showreel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jlz-showreel-dialog[open] {
+    animation: none;
+  }
+}
+
+/* Services and cases share the full-bleed player. */
+body:has(.case-exit, .service-hero) .jlz-showreel-dialog {
+  --fg: #fffaf3;
+  --bg: #060709;
+  padding: 0;
+}
+
+body:has(.case-exit, .service-hero) .jlz-showreel-dialog h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+body:has(.case-exit, .service-hero) .jlz-showreel-dialog video {
+  background: var(--bg);
+}
+
+body:has(.case-exit, .service-hero) .jlz-showreel-dialog__close {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.case-exit, .service-hero) .jlz-showreel-dialog[open] {
+    animation: jlz-showreel-cut 0.22s cubic-bezier(0.18, 0.7, 0.22, 1) both;
+  }
+  @keyframes jlz-showreel-cut {
+    from {
+      clip-path: inset(0 44%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}

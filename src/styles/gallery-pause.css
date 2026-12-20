@@ -1,0 +1,407 @@
+.gallery-pause {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  z-index: 2;
+  pointer-events: none;
+
+  /* Shared motion and print treatment. */
+  --gp-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --gp-enter: 620ms;
+  --gp-fade: 420ms;
+
+  --x: 50%;
+  --y: 50%;
+  --w: 36vw;
+  --turn: 0deg;
+  --delay: 0ms;
+  --ratio: 1.5;
+  --pos: center;
+  --size: 100% 100%;
+  --shape: none;
+  --image: none;
+
+  background:
+    radial-gradient(78% 62% at 24% 16%, rgba(104, 62, 88, 0.42), rgba(104, 62, 88, 0) 68%),
+    radial-gradient(70% 58% at 82% 74%, rgba(38, 44, 54, 0.5), rgba(38, 44, 54, 0) 70%),
+    linear-gradient(157deg, #241822 0%, #1d1a22 46%, #14161b 100%);
+
+  opacity: 1;
+  transition: opacity var(--gp-fade) var(--gp-ease);
+}
+.gallery-pause *,
+.gallery-pause::after,
+.gallery-pause *::before,
+.gallery-pause *::after {
+  pointer-events: none;
+}
+.gallery-pause::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    radial-gradient(
+      ellipse 42% 31% at var(--caption-x, 87%) var(--caption-y, 75%),
+      rgb(11 10 13 / 51%) 10%,
+      transparent 100%
+    ),
+    linear-gradient(to top, rgba(11, 10, 13, 0.75), rgba(11, 10, 13, 0.24) 23%, transparent 50%);
+}
+.gallery-pause .pause-mark {
+  position: absolute;
+  z-index: 1;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  aspect-ratio: var(--ratio);
+  translate: -50% -50%;
+  rotate: var(--turn);
+  filter: drop-shadow(0.28rem 0.4rem 0.24rem rgba(14, 10, 18, 0.38));
+  animation: gallery-pause-enter var(--gp-enter) var(--gp-ease) var(--delay) backwards;
+}
+.gallery-pause .pause-mark::before,
+.gallery-pause .pause-mark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: var(--shape);
+}
+.gallery-pause .pause-mark::before {
+  background: #eee3cf;
+  transform: scale(1.035);
+}
+.gallery-pause .pause-mark::after {
+  background-image: var(--image);
+  background-position: var(--pos);
+  background-size: var(--size);
+  background-repeat: no-repeat;
+}
+.gallery-pause [data-slot='0'] {
+  --x: 45%;
+  --y: 41%;
+  --w: min(65vw, 94vh);
+  --turn: -4deg;
+  --delay: 0ms;
+  z-index: 2;
+}
+.gallery-pause [data-slot='1'] {
+  --x: 14%;
+  --y: 18%;
+  --w: 31vw;
+  --turn: -16deg;
+  --delay: 125ms;
+}
+.gallery-pause [data-slot='2'] {
+  --x: 82%;
+  --y: 16%;
+  --w: 34vw;
+  --turn: 12deg;
+  --delay: 175ms;
+}
+.gallery-pause [data-slot='3'] {
+  --x: 92%;
+  --y: 46%;
+  --w: 38vw;
+  --turn: -9deg;
+  --delay: 230ms;
+}
+.gallery-pause [data-slot='4'] {
+  --x: 84%;
+  --y: 78%;
+  --w: 33vw;
+  --turn: 15deg;
+  --delay: 285ms;
+}
+.gallery-pause [data-slot='5'] {
+  --x: 52%;
+  --y: 88%;
+  --w: 40vw;
+  --turn: -13deg;
+  --delay: 340ms;
+}
+.gallery-pause [data-slot='6'] {
+  --x: 16%;
+  --y: 80%;
+  --w: 36vw;
+  --turn: 7deg;
+  --delay: 395ms;
+}
+.gallery-pause [data-slot='7'] {
+  --x: 8%;
+  --y: 52%;
+  --w: 35vw;
+  --turn: -18deg;
+  --delay: 420ms;
+}
+
+/* A portrait figure keeps its face inside the shorter, landscape stage. */
+@media (orientation: landscape) {
+  .gallery-pause [data-piece='itsalive-studio'][data-slot='0'] {
+    --w: min(56vw, 63vh);
+  }
+}
+@media (orientation: portrait) {
+  .gallery-pause {
+    --caption-x: 20%;
+    --caption-y: 84%;
+  }
+  .gallery-pause .pause-mark {
+    --w: 52vw;
+  }
+  .gallery-pause [data-slot='0'] {
+    --x: 48%;
+    --y: 40%;
+    --w: 100vw;
+  }
+  .gallery-pause [data-slot='6'] {
+    --w: 36vw;
+  }
+}
+@keyframes gallery-pause-enter {
+  from {
+    transform: translateY(96vh) rotate(-8deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@starting-style {
+  .gallery-pause {
+    opacity: 0;
+  }
+}
+.gallery-pause[data-leaving] {
+  opacity: 0;
+  transition: opacity 320ms ease-in;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-pause,
+  .gallery-pause .pause-mark {
+    animation: none;
+    transition: none;
+  }
+  .gallery-pause[data-leaving] {
+    transition: none;
+  }
+}
+.gallery-pause [data-piece='iserv'] {
+  --ratio: 1.5;
+  --shape: polygon(
+    17% 32%,
+    25% 12%,
+    74% 2%,
+    79% 4%,
+    91% 52%,
+    90% 56%,
+    70% 61%,
+    77% 64%,
+    77% 77%,
+    73% 80%,
+    81% 86%,
+    80% 91%,
+    60% 95%,
+    55% 90%,
+    55% 85%,
+    58% 82%,
+    56% 64%,
+    30% 71%,
+    25% 68%
+  );
+}
+.gallery-pause [data-piece='art-concept'] {
+  --ratio: 1;
+  --shape: polygon(
+    5% 48%,
+    33% 30%,
+    60% 15%,
+    80% 3%,
+    88% 7%,
+    92% 39%,
+    89% 54%,
+    68% 66%,
+    58% 77%,
+    51% 95%,
+    39% 98%,
+    37% 80%,
+    20% 67%,
+    9% 67%
+  );
+  --size: 165% auto;
+  --pos: 50% 56%;
+}
+.gallery-pause [data-piece='regionzhilstroy'] {
+  --ratio: 4/3;
+  --shape: polygon(
+    20% 60%,
+    29% 40%,
+    43% 40%,
+    42% 27%,
+    46% 12%,
+    55% 5%,
+    66% 5%,
+    70% 11%,
+    76% 16%,
+    77% 31%,
+    81% 39%,
+    89% 40%,
+    98% 59%,
+    92% 62%,
+    92% 93%,
+    78% 96%,
+    27% 94%,
+    27% 60%
+  );
+}
+.gallery-pause [data-piece='mospal'] {
+  --ratio: 16/9;
+  --shape: polygon(
+    21% 30%,
+    35% 26%,
+    38% 30%,
+    44% 55%,
+    49% 13%,
+    53% 8%,
+    72% 9%,
+    76% 14%,
+    68% 79%,
+    65% 84%,
+    48% 81%,
+    46% 77%,
+    45% 84%,
+    32% 90%,
+    29% 87%
+  );
+}
+.gallery-pause [data-piece='porsche-718-spyder'] {
+  --ratio: 16/9;
+  --shape: polygon(
+    10% 62%,
+    12% 52%,
+    18% 44%,
+    29% 43%,
+    36% 36%,
+    45% 30%,
+    55% 29%,
+    61% 34%,
+    68% 40%,
+    78% 43%,
+    86% 48%,
+    89% 59%,
+    88% 70%,
+    80% 77%,
+    71% 76%,
+    60% 78%,
+    56% 84%,
+    49% 86%,
+    44% 79%,
+    24% 76%,
+    20% 79%,
+    15% 74%
+  );
+}
+.gallery-pause [data-piece='myata-platinum'] {
+  --ratio: 4/3;
+  --shape: ellipse(47% 45% at 50% 48%);
+  --size: 155% auto;
+  --pos: 50% 10%;
+}
+.gallery-pause [data-piece='itsalive-studio'] {
+  --ratio: 4/5;
+  --shape: polygon(
+    10% 67%,
+    18% 53%,
+    29% 44%,
+    37% 37%,
+    19% 24%,
+    12% 12%,
+    28% 13%,
+    38% 18%,
+    43% 1%,
+    48% 1%,
+    58% 15%,
+    66% 23%,
+    76% 19%,
+    81% 10%,
+    81% 5%,
+    88% 5%,
+    86% 9%,
+    91% 8%,
+    91% 15%,
+    84% 22%,
+    82% 34%,
+    72% 39%,
+    67% 43%,
+    78% 53%,
+    86% 65%,
+    83% 73%,
+    93% 88%,
+    90% 93%,
+    74% 91%,
+    62% 76%,
+    55% 91%,
+    47% 99%,
+    31% 99%,
+    32% 91%,
+    42% 77%,
+    49% 59%,
+    34% 54%,
+    24% 66%,
+    26% 74%,
+    18% 81%,
+    17% 73%,
+    9% 79%,
+    3% 74%,
+    3% 67%
+  );
+}
+.gallery-pause [data-piece='embroidered-map-chuvashia'] {
+  --ratio: 16/9;
+  --shape: polygon(
+    0% 73%,
+    14% 59%,
+    20% 62%,
+    30% 47%,
+    36% 49%,
+    49% 30%,
+    53% 33%,
+    69% 13%,
+    74% 16%,
+    86% 0%,
+    100% 0%,
+    100% 23%,
+    88% 41%,
+    82% 39%,
+    73% 54%,
+    67% 51%,
+    53% 70%,
+    48% 68%,
+    34% 84%,
+    29% 81%,
+    13% 100%,
+    0% 100%
+  );
+}
+
+.gallery-pause.gallery-signal {
+  z-index: 4;
+  background: #020a08;
+  opacity: 0;
+  transition: opacity 620ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.gallery-pause.gallery-signal canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gallery-pause.gallery-signal::after {
+  background: radial-gradient(ellipse at center, transparent 46%, rgb(0 5 4 / 66%) 100%);
+}
+.gallery-pause.gallery-signal[data-ready]:not([data-leaving]) {
+  opacity: 1;
+}
+.gallery-pause.gallery-signal[data-leaving] {
+  opacity: 0;
+  transition-duration: 420ms;
+}

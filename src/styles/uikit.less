@@ -1,0 +1,105 @@
+@import './tokens.less';
+
+@import 'uikit/src/less/components/variables.less';
+@import 'uikit/src/less/components/mixin.less';
+
+@global-control-height: 44px;
+@global-control-small-height: 44px;
+
+@import 'uikit/src/less/components/base.less';
+@import 'uikit/src/less/components/button.less';
+@import 'uikit/src/less/components/flex.less';
+
+.uk-button-text {
+  box-sizing: border-box;
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+}
+
+.uk-button:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+}
+
+.uk-button-text:hover,
+.uk-button-text:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-underline-offset: 0.25em;
+}
+
+@media (hover: none) {
+  .uk-button-text:hover {
+    color: var(--fg);
+  }
+}
+
+@inverse-global-color-mode: none;
+@inverse-global-color: var(--fg);
+@inverse-global-emphasis-color: var(--fg);
+@inverse-global-muted-color: var(--fg);
+@inverse-global-inverse-color: var(--bg);
+@inverse-global-primary-background: #ffffff;
+@inverse-global-muted-background: #ffffff26;
+@inverse-global-border: var(--rule);
+
+@global-font-family: var(--font-mono);
+@global-color: var(--fg);
+@global-emphasis-color: var(--fg);
+@global-muted-color: var(--fg);
+@global-background: var(--bg);
+@global-primary-background: #000000;
+@global-muted-background: #ffffff;
+@global-border: var(--rule);
+@global-link-color: var(--fg);
+@global-link-hover-color: var(--fg);
+
+@base-body-font-family: var(--font-mono);
+@base-code-font-family: var(--font-mono);
+@base-code-color: var(--fg);
+@base-em-color: var(--fg);
+@base-mark-background: var(--fg);
+@base-mark-color: var(--bg);
+@base-selection-background: var(--fg);
+@base-selection-color: var(--bg);
+@base-heading-font-family: var(--font-display);
+@base-heading-font-weight: 800;
+@base-quote-font-style: normal;
+@base-blockquote-font-style: normal;
+
+@button-default-background: transparent;
+@button-default-color: var(--fg);
+@button-default-hover-background: var(--fg);
+@button-default-hover-color: var(--bg);
+@button-default-active-background: var(--bg);
+@button-default-active-color: var(--fg);
+@button-primary-color: var(--signal-ink);
+@button-primary-hover-background: var(--fg);
+@button-primary-hover-color: var(--bg);
+@button-primary-active-background: var(--fg);
+@button-primary-active-color: var(--bg);
+@button-text-hover-color: var(--fg);
+
+.hook-button-primary() {
+  background-color: var(--signal);
+}
+
+.hook-button-primary-hover() {
+  box-shadow: inset 0 0 0 2px var(--fg);
+}
+
+.hook-button-primary-active() {
+  box-shadow: inset 0 0 0 2px var(--fg);
+}
+
+.uk-button-primary:active {
+  translate: 2px 2px;
+}
+
+.hook-button-misc() {
+  .uk-button + .uk-button {
+    margin-left: @global-small-gutter;
+  }
+}

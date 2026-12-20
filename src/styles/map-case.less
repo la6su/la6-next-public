@@ -1,0 +1,238 @@
+/* Embroidered Map of Chuvashia — cinematic chapters on a dark embroidered ground */
+
+.map-case {
+  --map-ground: #121011;
+  --map-ink: #f3ede2;
+  --map-copy: #c9c0b2;
+  --map-copper: #c68d64;
+  --case-copper: var(--map-copper);
+  --case-copy: var(--map-copy);
+  color: var(--map-ink);
+}
+
+/* The film chapter warms into burgundy black */
+.map-case #details {
+  background: radial-gradient(ellipse 43% 50% at 70% 50%, #60263688, transparent);
+}
+
+/* Hero — full-bleed crop of the embroidered map behind the shared caption */
+#embroidered-map-chuvashia.case-front .case-front-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  object-fit: cover;
+  object-position: 50% 56%;
+  mask-image: none;
+}
+#embroidered-map-chuvashia.case-front::after {
+  background: linear-gradient(
+    180deg,
+    #08090b99 0%,
+    transparent 22%,
+    transparent 52%,
+    rgb(9 10 13 / 0.6) 78%,
+    #090a0d 100%
+  );
+}
+@media (orientation: portrait) and (max-width: 34.99rem) {
+  #embroidered-map-chuvashia.case-front .case-front-image {
+    height: 42%;
+    top: 16%;
+    object-fit: contain;
+    mask-image: linear-gradient(transparent, black 5%, black 91%, transparent);
+  }
+}
+@media (orientation: portrait) {
+  #embroidered-map-chuvashia.case-front::after {
+    background: linear-gradient(
+      180deg,
+      #08090bd9 0%,
+      transparent 26%,
+      transparent 54%,
+      rgb(9 10 13 / 0.82) 80%,
+      #090a0d 100%
+    );
+  }
+}
+
+/* Chapters — text left at ~40%, media right at ~60%; stacked below 48rem */
+@media (min-width: 48rem) {
+  .map-case .case-chapter-inner {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+.map-case a {
+  color: inherit;
+}
+.map-case a.uk-button-text {
+  color: var(--map-ink);
+}
+.map-case a.uk-button-text:is(:hover, :focus-visible) {
+  color: var(--map-copper);
+}
+.map-case a:focus-visible {
+  outline: var(--studio-focus, 2px) solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Chapter 01 — scan instructions, QR and launch links */
+.map-ar-scan {
+  flex: 1 1 100%;
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+}
+.map-ar-hint {
+  margin: 0;
+  max-inline-size: 34rem;
+  font-family: system-ui, sans-serif;
+  font-size: clamp(0.9375rem, 0.88vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--map-copy);
+}
+.map-ar-desktop {
+  display: none;
+}
+.map-ar-qr {
+  flex: none;
+  inline-size: 148px;
+  block-size: 148px;
+}
+.map-ar-action {
+  --step-ground: var(--map-ground);
+  gap: 0.75rem;
+  color: var(--map-ink);
+  text-decoration: none;
+}
+.map-ar-action:is(:hover, :focus-visible) {
+  color: var(--map-copper);
+}
+.map-ar-full,
+.map-ar-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: var(--studio-control, 44px);
+  font: 0.875rem/1.4 var(--font-mono);
+  text-underline-offset: 0.3em;
+}
+.map-ar-full .studio-icon,
+.map-ar-back .studio-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: none;
+}
+.map-ar-back .studio-icon {
+  rotate: 90deg;
+}
+.map-ar-crest {
+  flex: none;
+}
+
+/* The recognition target stays whole and unadorned */
+.map-case .map-ar-target {
+  display: block;
+  margin-inline: auto;
+  inline-size: min(100%, 638px, 68svh);
+  box-shadow: 0 1.8rem 4rem #0a05087d;
+  block-size: auto;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:not([src]) {
+    aspect-ratio: 638 / 641;
+    visibility: hidden;
+  }
+}
+
+/* Chapter 02 — portrait film poster opens the shared player */
+.map-ar-film {
+  position: relative;
+  display: block;
+  inline-size: min(100%, 24rem, 40svh);
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.map-ar-film:focus-visible {
+  outline: var(--studio-focus, 2px) solid var(--map-copper);
+  outline-offset: -4px;
+}
+.map-ar-film .map-ar-poster {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.map-ar-film .map-ar-still {
+  display: none;
+}
+@media (min-width: 96rem) {
+  // Keep the tracking image at native size, with its QR alongside the instructions.
+  .map-case #try-ar .case-chapter-inner {
+    max-width: 106rem;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  }
+  .map-ar-scan {
+    max-width: 36rem;
+  }
+  .map-ar-film {
+    inline-size: min(48%, 28rem, 40svh);
+  }
+  .map-ar-film .map-ar-still {
+    position: absolute;
+    display: block;
+    left: -48%;
+    top: 13%;
+    width: 61%;
+    height: 48%;
+    object-fit: cover;
+    object-position: center bottom;
+    opacity: 0.78;
+  }
+  .map-ar-still:not([src]) {
+    visibility: hidden;
+  }
+  .map-ar-film .map-ar-still + .map-ar-still {
+    left: 87%;
+    top: 39%;
+  }
+}
+.map-ar-film .map-ar-film-label {
+  position: absolute;
+  inset-inline-start: 14px;
+  inset-block-end: 14px;
+  --step-ground: transparent;
+  gap: 0.6rem;
+  background: rgb(18 16 17 / 72%);
+  color: var(--map-ink);
+}
+.map-ar-film-label time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Desktop: instructions beside the QR code; phones keep the plain instructions */
+@media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+  .map-ar-scan {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 1.75rem);
+  }
+  .map-ar-hint {
+    flex: 1 1 10rem;
+    min-width: 0;
+  }
+  .map-ar-mobile {
+    display: none;
+  }
+  .map-ar-desktop {
+    display: block;
+  }
+}

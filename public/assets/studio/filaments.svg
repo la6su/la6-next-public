@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 900" preserveAspectRatio="none" fill="none" stroke="white" stroke-linecap="round">
+  <defs>
+    <g id="bud">
+      <path d="M0 0Q-1-24 11-43M3-25Q8-40 5-57M0 0Q4-36-16-64M-5-42Q-12-52-23-56"/>
+      <path stroke-width="3" d="M11-43h.1M5-57h.1M-16-64h.1M-23-56h.1"/>
+    </g>
+    <g id="sprig">
+      <path d="M0 0C0-84 50-115 79-188M9-56C10-81 4-125 14-148M33-109Q61-144 91-145M66-160Q77-195 66-219"/>
+      <use href="#bud" transform="translate(79 -188) rotate(24)"/>
+      <use href="#bud" transform="translate(14 -148) scale(.74)"/>
+      <use href="#bud" transform="translate(91 -145) rotate(69) scale(.43)"/>
+      <use href="#bud" transform="translate(66 -219) rotate(-17) scale(.58)"/>
+    </g>
+    <g id="roots">
+      <path d="M-59 853C-27 574 226 559 149 260S98 77 161-81M-40 916C-24 588 254 507 123 287S146 25 86-69M13 912C60 688 126 643 123 462S218 250 65 11M-55 850C146 659 34 539 113 390S129 80 94-57"/>
+      <path d="M-40 818C64 689 75 539 135 427S74 237 109 40M-52 845C124 677 60 529 150 406S72 179 78-36M-54 833C78 707 101 619 113 503S9 278-32 216M80 604C135 516 110 418 72 346S19 205 92-41"/>
+      <path d="M-34 838C78 605 224 627 125 391S197 254 191 16M-38 807C87 633 96 628 183 507S192 320 157 197M-6 744C200 578 241 588 227 277M47 679C137 551 146 514 254 443S395 236 391 190"/>
+    </g>
+    <g id="fan">
+      <path d="M0 0C3-58 45-126 108-157M0 0C1-78 16-106 84-178M0 0C5-60-21-84 45-196M0 0C-31-100-14-141 16-184M0 0C-50-98-30-137-6-170M0 0C-48-76-56-108-28-158M0 0C-62-89-67-104-48-153"/>
+      <path opacity=".6" d="M0 0Q-27-99 66-187M0 0Q61-118 112-130M0 0Q36-87 100-111M0 0Q-42-126 36-192M0 0Q-74-84-64-139"/>
+      <path stroke-width="4" d="M108-157h.1M84-178h.1M45-196h.1M16-184h.1M-6-170h.1M-28-158h.1M-48-153h.1"/>
+    </g>
+    <g id="dust" stroke-width="2.5">
+      <path d="M2-3h.1M13 27h.1M-6 44h.1M14 54h.1M6 48h.1M-21 49h.1M36 21h.1M22-32h.1M41 12h.1M72 48h.1M42-34h.1M31 89h.1M53-10h.1M89 0h.1M-32-37h.1"/>
+      <path stroke-width="4" d="M4 23h.1M28 34h.1M-19 57h.1M52-18h.1M83 51h.1"/>
+      <circle cx="37" cy="3" r="3" stroke-width="1.25"/>
+    </g>
+  </defs>
+  <g opacity=".33">
+    <use href="#roots" transform="translate(-79 55) rotate(-6 96 452)"/>
+    <use href="#roots" transform="translate(-58 -30) scale(.85 1.1)"/>
+    <use href="#roots" transform="translate(22 14) rotate(4 80 520)"/>
+    <use href="#sprig" transform="translate(94 640) rotate(-31) scale(1.47)"/>
+    <use href="#sprig" transform="translate(132 500) rotate(18) scale(1.45)"/>
+    <use href="#sprig" transform="translate(63 640) rotate(44) scale(1.16)"/>
+    <use href="#fan" transform="translate(62 629) rotate(-4) scale(1.2 1.62)"/>
+    <use href="#fan" transform="translate(112 499) rotate(36) scale(.86 1.18)"/>
+    <use href="#fan" transform="translate(129 355) rotate(-8) scale(1.14)"/>
+  </g>
+  <g opacity=".59">
+    <use href="#roots"/>
+    <use href="#roots" transform="translate(9 -10) skewX(-3)"/>
+    <use href="#sprig" transform="translate(132 510) rotate(29)"/>
+    <use href="#sprig" transform="translate(60 650) rotate(4) scale(1.26)"/>
+    <use href="#sprig" transform="translate(113 390) rotate(-34)"/>
+    <use href="#sprig" transform="translate(176 530) rotate(-12) scale(.8)"/>
+    <use href="#fan" transform="translate(80 604) rotate(29) scale(.41 1.16)"/>
+    <use href="#fan" transform="translate(254 443) rotate(40) scale(.38 .7)"/>
+    <use href="#bud" transform="translate(227 277) rotate(-5) scale(1.4)"/>
+    <use href="#bud" transform="translate(391 190) scale(.66)"/>
+    <use href="#dust" transform="translate(60 479)"/>
+    <use href="#dust" transform="translate(315 208) rotate(-26) scale(.78)"/>
+    <use href="#dust" transform="translate(184 321) rotate(58) scale(1.3)"/>
+  </g>
+  <path stroke-width="1.6" d="M-23 839C100 609 27 619 142 462S246 282 166 62M-17 820C24 618 168 584 213 470S237 352 315 268M-28 753C93 620 69 498 57 381S108 241 107 148"/>
+  <use href="#bud" transform="translate(315 268) rotate(41)"/>
+  <use href="#fan" transform="translate(142 462) rotate(8) scale(.37 .83)"/>
+  <use href="#sprig" transform="translate(213 470) rotate(26) scale(.75)"/>
+  <use href="#dust" transform="translate(329 310) rotate(-40) scale(.87)"/>
+  <use href="#dust" transform="translate(161 473) rotate(22) scale(.63)"/>
+  <use href="#dust" transform="translate(71 343) rotate(107)"/>
+  <use href="#dust" transform="translate(279 518) rotate(72) scale(.84)"/>
+  <use href="#dust" transform="translate(249 378) rotate(12)"/>
+  <use href="#dust" transform="translate(110 572) rotate(67) scale(.87)"/>
+</svg>

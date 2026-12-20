@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 139 44" width="139" height="44" fill="currentColor">
+  <title>LA6®</title>
+  <style>@media(prefers-color-scheme:dark){svg:root{color:#f7f6ef}}</style>
+  <g id="lockup">
+    <path id="la6-signet" fill-rule="evenodd" d="M8 13h5V8h5V4h16v5h5v5h4v19h-5v5h-5v4H16v-5h-5v-5H8zm10 4v12h4v4h7v-4h4V16h-4v-3h-8v4z"/>
+    <path d="M55 11h6v19h13v5H55z"/>
+    <path fill-rule="evenodd" d="m74 35 10-24h7l10 24h-7l-2-5H82l-2 5zm10-10h6l-3-8z"/>
+    <path fill-rule="evenodd" d="M122 11v5h-11l-3 3v1h11l5 5v5l-5 5h-12l-5-5V17l6-6zm-14 14v3l2 2h7l1-1v-3l-1-1z"/>
+    <path fill-rule="evenodd" d="M127 7h7l3 3v6l-3 3h-7l-3-3v-6zm1 2-2 2v4l2 2h5l2-2v-4l-2-2zm0 1h4l1 1v2l-1 1 2 2h-2l-2-2v2h-2zm2 1v2h1l1-1-1-1z"/>
+  </g>
+</svg>

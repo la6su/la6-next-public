@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 386 289">
+  <path id="near-building" d="M56 228V132h60v96z"/>
+  <path id="tall-building" d="M132 228V54h60v174z"/>
+  <path id="four-windows" d="M208 228V96h60v132z"/>
+  <path id="crane-mast" d="M284 228v-64h48v64z"/>
+  <path id="crane-boom" d="M56 244h276v8H56z"/>
+  <path id="crane-tip" d="M56 260h276v6H56z"/>
+  <path id="orange-square" fill="#ff5c32" d="M284 96h48v48h-48z"/>
+</svg>

@@ -1,0 +1,24 @@
+/* Carry the same print into the reader without starting a scene. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  html:not([data-visual-mode='lite']) .room-print {
+    view-transition-name: var(--print-name);
+    view-transition-class: print;
+  }
+  ::view-transition-group(*.print) {
+    animation-duration: 480ms;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.25, 1);
+    overflow: clip;
+  }
+  ::view-transition-old(*.print),
+  ::view-transition-new(*.print) {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+  html[data-visual-mode='lite']::view-transition-group(*) {
+    animation-duration: 0s;
+  }
+}

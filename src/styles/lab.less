@@ -1,0 +1,58 @@
+@import (inline) './components/room-print.css';
+@import './components/room-links.less';
+
+html:has(.lab-study) {
+  scroll-snap-type: none;
+  --bg: light-dark(#f1efe6, #0c0e0f);
+  --fg: light-dark(#201f1b, #f3efe6);
+  --room-edge: clamp(1rem, 5vw, 6rem);
+  background: var(--bg);
+  color: var(--fg);
+}
+.lab-study {
+  --step-ground: var(--bg);
+  --lab-key: light-dark(#954322, #ffc499);
+  --lab-line: light-dark(#201f1b36, #ffffff36);
+  max-width: 112rem;
+  margin-inline: auto;
+  padding: 0 var(--room-edge) clamp(2.4rem, 6svh, 6rem);
+  color: var(--fg);
+  font:
+    clamp(1rem, 1.35vw, 1.5rem)/1.46 system-ui,
+    sans-serif;
+  :is(h1, h2, p, figure) {
+    margin: 0;
+    color: inherit;
+  }
+  :is(h1, h2) {
+    font: 645 clamp(2rem, 7.4vw, 8rem)/1 var(--font-display);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    hyphens: none;
+  }
+  a,
+  button {
+    color: inherit;
+    text-decoration: none;
+  }
+  :is(a, button, canvas):focus-visible {
+    outline: var(--studio-focus) solid var(--lab-key);
+    outline-offset: 4px;
+  }
+  header p {
+    max-width: 36ch;
+    color: light-dark(#5c5b52, #c7c7bd);
+    text-wrap: pretty;
+  }
+  .lab-label {
+    display: block;
+    color: light-dark(#5c5b52, #c7c7bd);
+    font: 500 clamp(0.75rem, 0.95vw, 1rem)/1.4 var(--font-mono);
+    span {
+      color: var(--lab-key);
+    }
+  }
+  [hidden] {
+    display: none;
+  }
+}

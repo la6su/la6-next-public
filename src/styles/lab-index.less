@@ -1,0 +1,89 @@
+// The same strip stays in place on every study. Ordinary links retain history
+// and work before any renderer is loaded.
+.lab-index {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.65rem, 1.8vw, 2.5rem);
+  position: relative;
+  .lab-card {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.65rem, 1vw, 1.3rem);
+    padding-block: clamp(0.8rem, 1.5vw, 1.65rem);
+    border-top: 1px solid var(--lab-line);
+    color: light-dark(#44443e, #d3d4d2);
+    font: 560 clamp(0.95rem, 1.28vw, 1.6rem)/1.1 var(--font-display);
+    letter-spacing: -0.02em;
+    scroll-margin-top: 6rem;
+    img {
+      width: 36%;
+      aspect-ratio: 1.36;
+      height: auto;
+      object-fit: cover;
+      opacity: 0.72;
+    }
+    small {
+      display: block;
+      color: light-dark(#65635b, #aaa9a4);
+      font: 500 0.75rem/1.2 var(--font-mono);
+      margin-bottom: 0.35rem;
+    }
+    &:is([aria-current], :hover, :focus-visible, :target) {
+      border-color: var(--lab-key);
+      color: var(--fg);
+      img {
+        opacity: 1;
+      }
+      small {
+        color: var(--lab-key);
+      }
+    }
+    &[aria-current] {
+      box-shadow: inset 0 1px var(--lab-key);
+      small::after {
+        content: '';
+        display: inline-block;
+        vertical-align: 0.12em;
+        margin-left: 0.52rem;
+        width: 0.4rem;
+        height: 0.4rem;
+        background: var(--lab-key);
+      }
+    }
+  }
+  #july img {
+    object-position: 76% 50%;
+  }
+}
+@media (max-width: 979px) {
+  .lab-index {
+    gap: clamp(0.35rem, 1.35vw, 1rem);
+    .lab-card {
+      display: block;
+      padding-block: 0.5rem;
+      font:
+        540 clamp(0.65rem, 2.86vw, 1rem)/1.2 system-ui,
+        sans-serif;
+      letter-spacing: -0.02em;
+      img {
+        width: 100%;
+        aspect-ratio: 1.6;
+        margin-bottom: 0.45rem;
+      }
+      small {
+        display: none;
+      }
+      &[aria-current] {
+        color: var(--lab-key);
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-visual-mode='lite']) .lab-index {
+    view-transition-name: studies;
+    .lab-card img {
+      transition: opacity var(--studio-feedback);
+    }
+  }
+}

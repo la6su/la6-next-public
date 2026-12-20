@@ -1,0 +1,197 @@
+.art-case {
+  --case-copy: #cfc6ba;
+  --case-copper: #e8b48e;
+  color: #f2ece1;
+}
+
+.art-case a {
+  color: inherit;
+}
+.art-case a:focus-visible,
+.art-examples input:focus-visible + span {
+  outline: var(--studio-focus) solid var(--case-copper);
+  outline-offset: 4px;
+}
+.art-case .uk-button-text,
+.art-example span,
+.art-examples label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: var(--studio-control);
+  font: 0.875rem/1.35 var(--font-mono);
+}
+.art-case .studio-icon {
+  width: 1rem;
+  height: 1rem;
+}
+.art-case a:is(:hover, :focus-visible) {
+  color: var(--case-copper);
+  text-decoration: none;
+}
+.art-case .case-chapter-media img {
+  box-shadow:
+    0 2rem 4rem -1.6rem #000b,
+    0 0 0 1px #fff2;
+}
+.art-case-site {
+  background:
+    linear-gradient(#090a0d, transparent 12svh),
+    radial-gradient(ellipse 52% 50% at 70% 50%, #563526ba, transparent);
+}
+.art-site-edition {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.65vw, 1.75rem);
+  align-items: center;
+  max-width: 33rem;
+  margin-inline: auto;
+  perspective: 90rem;
+}
+.art-site-edition a:last-child {
+  margin-top: 2.4rem;
+}
+
+@media (max-width: 35.99rem) {
+  .art-site-edition {
+    max-width: none;
+    grid-template-columns: repeat(2, min(70vw, 18rem, 36svh));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--room-gutter);
+    margin-inline: calc(-1 * var(--room-gutter));
+    padding: 0.5rem var(--room-gutter) 1rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--case-copper) transparent;
+  }
+  .art-site-edition a {
+    scroll-snap-align: center;
+  }
+  .art-site-edition a:last-child {
+    margin-top: 0;
+  }
+  .art-site-edition:has(:focus-visible) a:not(:focus-visible) {
+    scroll-snap-align: none;
+  }
+}
+
+.art-portfolio {
+  background: radial-gradient(ellipse 55% 50% at 30% 50%, #15474980, transparent);
+}
+.art-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.art-examples label {
+  cursor: pointer;
+  color: var(--case-copy);
+}
+.art-examples span {
+  border-bottom: 2px solid transparent;
+  padding-block: 0.45rem;
+}
+.art-examples label:hover,
+.art-examples input:checked + span {
+  border-color: var(--case-copper);
+  color: #fffaf3;
+}
+.art-example {
+  display: block;
+  width: min(100%, 18rem, 30svh);
+  margin-inline: auto;
+}
+.art-example span {
+  margin-top: 0.5rem;
+}
+.art-portfolio:has(input[value='home-office']:checked) .art-example:last-child,
+.art-portfolio:has(input[value='apartment']:checked) .art-example:first-child {
+  display: none;
+}
+
+.art-spot {
+  background: radial-gradient(ellipse 55% 50% at 68% 50%, #68353699, transparent);
+}
+.art-film {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.45fr 1fr;
+  align-items: center;
+  max-width: 90svh;
+  margin-inline: auto;
+  perspective: 75rem;
+}
+.art-film img:first-child {
+  transform: rotateY(18deg);
+  transform-origin: right;
+}
+.art-film img:last-of-type {
+  transform: rotateY(-18deg);
+  transform-origin: left;
+}
+.art-film img:not([data-chapter-preview]) {
+  filter: brightness(0.64);
+}
+.art-film .service-step {
+  --step-ground: transparent;
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: 1.5rem;
+  gap: 0.7rem;
+  color: #fffaf3;
+  background: #100e0cd9;
+}
+@media (min-width: 48rem) {
+  .art-site-edition picture img {
+    aspect-ratio: 8 / 5;
+  }
+  .art-example img {
+    aspect-ratio: 64 / 47;
+  }
+  .art-site-edition {
+    max-width: none;
+    grid-template-columns: 3.65fr 1fr;
+  }
+  .art-site-edition a:first-child {
+    transform: rotateY(-6deg);
+  }
+  .art-site-edition a:last-child {
+    transform: rotateY(9deg);
+    margin-top: 4.5rem;
+  }
+  .art-spot .case-chapter-inner {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 2.4fr);
+  }
+  .art-example {
+    width: min(100%, 86svh);
+    transform: rotateY(6deg);
+  }
+  .art-film .service-step {
+    position: absolute;
+    bottom: 11%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art-example {
+    animation: art-page 0.35s var(--studio-ease);
+  }
+  @keyframes art-page {
+    from {
+      opacity: 0.4;
+      translate: 0 0.5rem;
+    }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .art-film img {
+    transition: filter var(--studio-feedback) ease-out;
+  }
+  .art-film:is(:hover, :focus-visible) img {
+    filter: none;
+  }
+}

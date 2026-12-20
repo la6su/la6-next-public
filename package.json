@@ -1,0 +1,44 @@
+{
+  "name": "la6-next-public",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --mode review --host 127.0.0.1",
+    "render": "bun scripts/render-pages.ts",
+    "build": "bun scripts/render-pages.ts && vite build",
+    "build:review": "bun scripts/render-pages.ts --review && vite build --mode review",
+    "type-check:vue": "vue-tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@tresjs/core": "5.9.3",
+    "@vue/server-renderer": "3.5.43",
+    "three": "0.186.1",
+    "uikit": "3.25.26",
+    "vue": "3.5.43"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/bun": "^1.4.4",
+    "@types/node": "26.6.4",
+    "@types/three": "0.186.0",
+    "@vitejs/plugin-vue": "6.0.9",
+    "eslint": "^10.12.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-vue": "^10.11.1",
+    "globals": "^17.13.0",
+    "less": "^4.9.1",
+    "prettier": "^3.9.9",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.71.0",
+    "vite": "8.3.5",
+    "vue-tsc": "3.3.12"
+  },
+  "patchedDependencies": {
+    "@pmndrs/pointer-events@6.6.31": "patches/@pmndrs%2Fpointer-events@6.6.31.patch",
+    "three@0.186.1": "patches/three@0.186.1.patch"
+  }
+}

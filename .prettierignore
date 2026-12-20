@@ -1,0 +1,7 @@
+dist/
+pages/
+node_modules/
+bun.lock
+public/fonts/
+*.xml
+dist-review/

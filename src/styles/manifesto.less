@@ -1,0 +1,168 @@
+@import './components/range.less';
+@import (inline) './components/service-step.css';
+
+html:has(.manifesto-hall) {
+  scroll-snap-type: none;
+}
+body:has(.manifesto-hall) {
+  --room-edge: clamp(1rem, 5.1vw, 5rem);
+}
+
+:is(.manifesto-values, .manifesto-hall) :is(h1, h2, h3) {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 720;
+  line-height: 1.03;
+  color: inherit;
+  letter-spacing: var(--studio-tracking);
+  hyphens: none;
+  text-wrap: balance;
+}
+:is(.manifesto-values, .manifesto-hall) a:not(.service-step) {
+  display: inline-flex;
+  gap: 0.55rem;
+  min-height: 44px;
+  align-items: center;
+  width: fit-content;
+  font:
+    1rem/1.3 system-ui,
+    sans-serif;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+:is(.manifesto-values, .manifesto-hall) :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.manifesto-intro {
+  grid-column: 1;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+:is(.manifesto-values, .manifesto-hall) .manifesto-label {
+  margin: 0;
+  color: inherit;
+  font: 580 0.6875rem/1.45 var(--font-mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.manifesto-cue::before {
+  content: '';
+  display: inline-block;
+  background: var(--signal);
+  width: 8px;
+  height: 8px;
+  margin-right: 12px;
+}
+.manifesto-intro h1 {
+  font-size: min(clamp(2rem, 12.4vw, 5.5rem), 24svh);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  margin: clamp(0.5rem, 1.4vw, 1.2rem) 0 0;
+  text-wrap: wrap;
+}
+.manifesto-intro h1 > span {
+  display: block;
+}
+.manifesto-intro .manifesto-step {
+  --step-ground: #0c0c0e;
+  margin-top: clamp(0.8rem, 1.8vw, 1.5rem);
+  color: inherit;
+  text-decoration: none;
+}
+.manifesto-step .studio-icon {
+  rotate: 90deg;
+}
+@media (min-width: 800px) {
+  .manifesto-intro h1 {
+    font-size: min(clamp(3rem, 7.6vw, 10rem), 17svh);
+  }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 11/10) {
+  .manifesto-intro h1 {
+    font-size: min(clamp(1.75rem, 6.4vw, 6rem), 15svh);
+  }
+  .manifesto-intro .manifesto-step {
+    margin-top: 0.7rem;
+  }
+}
+body:has(#manifesto) .portfolio-bar {
+  background: #0c0c0e;
+}
+main > .manifesto-hall {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: end;
+  align-items: end;
+  gap: 0.75rem 2rem;
+  min-height: 100svh;
+  scroll-margin-top: 0;
+  padding: 5vw;
+  overflow: hidden;
+  color: #f3f1e9;
+  background: #0c0c0e;
+}
+.manifesto-mark-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  contain: paint;
+  pointer-events: none;
+}
+.manifesto-mark-media picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.manifesto-mark-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 48%;
+}
+.manifesto-mark-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #0c0c0edd 0%, #0c0c0e59 30%, #0c0c0e00 58%),
+    linear-gradient(180deg, #0c0c0e00 46%, #0c0c0e59 78%, #0c0c0ec2 100%);
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 11/10) {
+  main > .manifesto-hall {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100svh;
+    align-content: end;
+    row-gap: 2.6svh;
+    padding: 5vw 5vw max(4.5svh, env(safe-area-inset-bottom, 0px));
+  }
+  .manifesto-mark-media img {
+    object-position: 82% 36%;
+  }
+  .manifesto-mark-media::after {
+    background:
+      linear-gradient(180deg, #0c0c0e99 0%, #0c0c0e00 15%),
+      linear-gradient(180deg, #0c0c0e00 52%, #0c0c0ed9 76%, #0c0c0e 92%);
+  }
+}
+@media (max-aspect-ratio: 11/10) and (max-height: 660px) {
+  .manifesto-mark-media {
+    inset: 0 0 8%;
+  }
+}
+@media (min-aspect-ratio: 2.4/1) {
+  .manifesto-mark-media img {
+    object-position: 68% 46%;
+  }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 11/10) {
+  main > .manifesto-hall {
+    padding: max(1.25rem, 3vw);
+  }
+}

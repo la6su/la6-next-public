@@ -1,0 +1,24 @@
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .studio-cursor(@ink, @fallback) {
+    @icon: escape(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38"><g fill="none"><circle cx="19" cy="19" r="17" stroke="black" stroke-opacity=".55" stroke-width="3"/><circle cx="19" cy="19" r="17" stroke="@{ink}"/></g><path fill="@{ink}" stroke="black" stroke-opacity=".55" d="M15 15h8v8h-8z"/></svg>'
+    );
+    cursor:
+      url('data:image/svg+xml,@{icon}') 19 19,
+      @fallback;
+  }
+
+  body {
+    .studio-cursor(white, auto);
+  }
+
+  :is(.portfolio-bar, .jlz-storyline, main, footer) a[href],
+  body .portfolio-bar button {
+    .studio-cursor(#ffc499, pointer);
+  }
+
+  .site-menu,
+  dialog {
+    cursor: auto;
+  }
+}

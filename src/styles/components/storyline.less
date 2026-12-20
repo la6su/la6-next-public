@@ -1,0 +1,77 @@
+.jlz-storyline {
+  position: fixed;
+  right: calc(0.85rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1.125rem + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  gap: 0.2rem;
+  max-width: calc(100vw - 5rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  z-index: 11;
+}
+
+.jlz-storyline::-webkit-scrollbar {
+  display: none;
+}
+
+.jlz-storyline > a {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color var(--studio-feedback) ease-out,
+    color var(--studio-feedback) ease-out;
+  min-width: 44px;
+  justify-content: center;
+}
+
+.jlz-storyline > a:active {
+  background: var(--bg);
+  color: var(--fg);
+  z-index: 1;
+}
+
+.jlz-storyline > a:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 0;
+  background: var(--fg);
+  color: var(--bg);
+}
+
+@media (hover: hover) {
+  .jlz-storyline > a:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+}
+
+.jlz-storyline > a[aria-current='step'] {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+@media (max-width: 640px) {
+  .jlz-storyline {
+    right: calc(0.6rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    gap: 0.15rem;
+  }
+
+  .jlz-storyline > a {
+    padding: 0 8px;
+    font-size: 0.6875rem;
+  }
+}

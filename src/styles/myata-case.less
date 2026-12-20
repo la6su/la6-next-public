@@ -1,0 +1,160 @@
+.myata-case {
+  color: #f5f0e2;
+}
+.myata-case h2 {
+  margin: 0;
+  color: inherit;
+  font: 700 clamp(2.25rem, 5vw, clamp(4.5rem, 3.6vw, 5.75rem))/1.02 var(--font-display);
+  hyphens: none;
+}
+.myata-case img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.myata-case a {
+  color: inherit;
+  text-decoration: none;
+}
+.myata-case a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.myata-order-inner,
+.myata-community a {
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin: auto;
+  padding: clamp(2.25rem, 6vw, 5.5rem) var(--studio-gutter);
+}
+.myata-order-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.25rem;
+}
+.myata-role {
+  order: 1;
+  flex-basis: 100%;
+  margin: 0;
+  font:
+    400 clamp(1rem, 1.28vw, var(--chapter-copy-size))/1.5 system-ui,
+    sans-serif;
+  color: #dacdc2;
+}
+.myata-ticket,
+.myata-basket,
+.myata-case-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font: 0.8125rem/1.3 var(--font-mono);
+}
+.myata-case .myata-ticket img {
+  width: clamp(3rem, 5vw, 7.5rem);
+  height: auto;
+}
+.myata-case .studio-icon {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+.myata-table-plate {
+  position: relative;
+}
+.myata-case-film {
+  display: block;
+}
+.myata-case-play {
+  gap: 0.4rem;
+}
+.myata-case-play time {
+  opacity: 0.76;
+}
+.myata-basket {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #171212;
+  padding-inline: 1rem;
+}
+.myata-case a:hover :is(.myata-case-play, h2),
+.myata-ticket:hover span,
+.myata-basket:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.myata-community {
+  background: radial-gradient(ellipse 57% 50% at 70% 50%, #592c227d, transparent);
+  color: #f7eee4;
+}
+.myata-community a {
+  display: grid;
+  gap: 1.5rem;
+}
+.myata-community h2 .studio-icon {
+  vertical-align: top;
+  margin-top: 0.2em;
+}
+@media (max-width: 23rem) {
+  .myata-basket {
+    position: static;
+  }
+}
+@media (min-width: 48rem) {
+  .myata-order-inner,
+  .myata-community a {
+    max-width: clamp(88rem, 82vw, 130rem);
+    min-height: var(--chapter-height);
+    display: grid;
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: center;
+  }
+  .myata-order-inner {
+    grid-template-columns: minmax(0, min(clamp(32rem, 30vw, 47rem), 52svh)) minmax(0, 1fr);
+    max-width: clamp(76rem, 68vw, 102rem);
+  }
+  .myata-order-intro {
+    grid-area: 1 / 2;
+    display: grid;
+    justify-content: start;
+    gap: 1.75rem;
+    margin: 0;
+  }
+  .myata-role {
+    order: 0;
+    max-width: 36ch;
+  }
+  .myata-table-plate {
+    grid-area: 1 / 1;
+  }
+  .myata-community a {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.4fr);
+  }
+  .myata-community h2 {
+    font-size: clamp(2.15rem, 3.6vw, 5.25rem);
+  }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .myata-order-inner {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+
+.myata-case .myata-receipt {
+  display: none;
+}
+@media (hover: hover) and (min-width: 48rem) {
+  .myata-case .myata-basket:is(:focus-visible, :hover) .myata-receipt {
+    display: block;
+    position: absolute;
+    bottom: calc(100% + 0.6rem);
+    right: 0;
+    width: min(17rem, 36vw);
+    box-shadow: 0 12px 32px #000b;
+    pointer-events: none;
+  }
+}

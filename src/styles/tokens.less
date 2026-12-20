@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#ffffff, #000000);
+  --fg: light-dark(#000000, #ffffff);
+  --rule: light-dark(#000000, #ffffff);
+  --signal: #ff795b;
+  --signal-ink: #000000;
+
+  --font-display: 'LA6 Rez', 'Arial Narrow', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root {
+  --room-ink: light-dark(#121310, #f7f7f1);
+  --room-scrim: light-dark(#f4f2e9, #0c0e0d);
+  --room-wash: color-mix(in srgb, var(--room-scrim) 88%, transparent);
+  --room-haze: color-mix(in srgb, var(--room-scrim) 56%, transparent);
+  --studio-gutter: clamp(1rem, 3vw, 3.5rem);
+  --studio-body: clamp(1.1875rem, 1.65vw, 1.625rem);
+  --studio-label: 0.9375rem;
+  --studio-control: 44px;
+  --studio-blur: 16px;
+  --studio-step: 8px;
+  --studio-icon: 24px;
+  --studio-focus: 2px;
+  --studio-tracking: -0.045em;
+  --studio-feedback: 180ms;
+  --studio-entry: 640ms;
+  --studio-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+}

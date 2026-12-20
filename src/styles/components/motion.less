@@ -1,0 +1,30 @@
+.uk-button {
+  transition:
+    background-color var(--studio-feedback) ease-out,
+    color var(--studio-feedback) ease-out,
+    box-shadow var(--studio-feedback) ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-visual-mode='lite'])
+    [data-scroll-entry]:not(:focus-within, :focus-visible *, [data-service-shift] :target *) {
+    &:not(.uk-scrollspy-inview) {
+      opacity: 0;
+    }
+    &.uk-animation-studio-entry {
+      animation: studio-entry var(--studio-entry) var(--studio-ease) backwards;
+      &[data-reveal='copy'] {
+        animation-delay: 70ms;
+      }
+      &[data-reveal='action'] {
+        animation-delay: 140ms;
+      }
+    }
+  }
+  @keyframes studio-entry {
+    from {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+}

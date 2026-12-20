@@ -1,0 +1,39 @@
+diff --git a/build/three.webgpu.js b/build/three.webgpu.js
+--- a/build/three.webgpu.js
++++ b/build/three.webgpu.js
+@@ -68732,1 +68732,2 @@
+-				uniformNode.name = `buffer${ node.id }`;
++				const bufferId = this.object?.isInstancedMesh && node.value === this.object.instanceMatrix.array ? 'InstanceMatrix' : node.id;
++				uniformNode.name = `buffer${ bufferId }`;
+@@ -68740,1 +68741,1 @@
+-					node.name = `NodeBuffer_${ node.id }`;
++					node.name = `NodeBuffer_${ bufferId }`;
+@@ -71754,1 +71755,1 @@
+-	_clientWaitAsync() {
++	_clientWaitAsync( schedule = requestAnimationFrame ) {
+@@ -71779,1 +71780,1 @@
+-					requestAnimationFrame( test );
++					schedule( test );
+@@ -74210,1 +74211,1 @@
+-	init( renderer ) {
++	async init( renderer ) {
+@@ -74248,1 +74249,3 @@
+-		this.extensions = new WebGLExtensions( this );
++		this.extensions = new WebGLExtensions( this );
++		// Request before WebGLState reads back GL state to avoid a second cold driver wait.
++		this.parallel = this.extensions.get( 'KHR_parallel_shader_compile' );
+@@ -74254,2 +74257,3 @@
+-		this.state = new WebGLState( this );
+-		this.utils = new WebGLUtils( this );
++		this.utils = new WebGLUtils( this );
++		if ( this.parallel ) await this.utils._clientWaitAsync( setTimeout );
++		this.state = new WebGLState( this );
+@@ -74268,1 +74272,0 @@
+-		this.parallel = this.extensions.get( 'KHR_parallel_shader_compile' );
+@@ -82754,1 +82757,2 @@
+-				uniformNode.name = name ? name : 'NodeBuffer_' + uniformNode.id;
++				const bufferId = type === 'buffer' && this.object?.isInstancedMesh && node.value === this.object.instanceMatrix.array ? 'InstanceMatrix' : uniformNode.id;
++				uniformNode.name = name ? name : 'NodeBuffer_' + bufferId;
+@@ -87179,1 +87183,1 @@
+-			if ( adapter === null ) {
++			if ( adapter === null || adapter.info?.isFallbackAdapter === true ) {
